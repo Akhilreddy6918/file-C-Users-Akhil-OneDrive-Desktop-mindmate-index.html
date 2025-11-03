@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindMate - Mental Wellness Companion</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <i class="fas fa-brain"></i>
+                    <span>MindMate</span>
+                </div>
+                <div class="auth-buttons">
+                    <button class="btn btn-outline" id="loginBtn">Login</button>
+                    <button class="btn btn-primary" id="signupBtn">Sign Up</button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Your Mental Wellness Companion</h1>
+            <p>Accessible, immediate, and judgment-free mental wellness support through AI-powered conversations, mood tracking, and wellness resources.</p>
+            <button class="btn btn-primary" id="getStartedBtn">Get Started</button>
+        </div>
+    </section>
+
+    <!-- Dashboard (Initially Hidden) -->
+    <section class="dashboard" id="dashboard">
+        <div class="container">
+            <div class="dashboard-header">
+                <h2 class="welcome-message">Welcome to MindMate!</h2>
+                <button class="btn btn-outline" id="logoutBtn">Logout</button>
+            </div>
+
+            <!-- Mood Tracker -->
+            <div class="mood-tracker">
+                <h3>How are you feeling today?</h3>
+                <div class="mood-options">
+                    <div class="mood-option" data-mood="excited">
+                        <span class="mood-emoji">😄</span>
+                        <span class="mood-name">Excited</span>
+                    </div>
+                    <div class="mood-option" data-mood="happy">
+                        <span class="mood-emoji">😊</span>
+                        <span class="mood-name">Happy</span>
+                    </div>
+                    <div class="mood-option" data-mood="neutral">
+                        <span class="mood-emoji">😐</span>
+                        <span class="mood-name">Neutral</span>
+                    </div>
+                    <div class="mood-option" data-mood="sad">
+                        <span class="mood-emoji">😔</span>
+                        <span class="mood-name">Sad</span>
+                    </div>
+                    <div class="mood-option" data-mood="anxious">
+                        <span class="mood-emoji">😰</span>
+                        <span class="mood-name">Anxious</span>
+                    </div>
+                </div>
+                <button class="btn btn-primary" id="saveMoodBtn">Save Mood</button>
+            </div>
+
+            <!-- Journal Section -->
+            <div class="journal-section">
+                <h3>Daily Journal</h3>
+                <textarea class="journal-entry" placeholder="Write about your thoughts, feelings, or anything on your mind..."></textarea>
+                <button class="btn btn-primary" id="saveJournalBtn">Save Entry</button>
+            </div>
+
+            <!-- AI Chat Section -->
+            <div class="chat-section">
+                <h3>Chat with MindMate</h3>
+                <div class="chat-container" id="chatContainer">
+                    <div class="chat-message bot-message">
+                        Hi there! I'm MindMate, your mental wellness companion. How can I support you today?
+                    </div>
+                </div>
+                <div class="chat-input">
+                    <input type="text" id="chatInput" placeholder="Type your message here...">
+                    <button class="btn btn-primary" id="sendMessageBtn">Send</button>
+                </div>
+            </div>
+
+            <!-- Resources Section -->
+            <div class="resources-section">
+                <h3>Wellness Resources</h3>
+                <div class="resources-grid">
+                    <div class="resource-card">
+                        <h4>Breathing Exercise</h4>
+                        <p>Try this 4-7-8 breathing technique to reduce anxiety and stress.</p>
+                        <button class="btn btn-outline breathing-btn" style="margin-top: 10px;">Try Now</button>
+                    </div>
+                    <div class="resource-card">
+                        <h4>Mindfulness Tips</h4>
+                        <p>Simple techniques to stay present and reduce overwhelming thoughts.</p>
+                        <button class="btn btn-outline mindfulness-btn" style="margin-top: 10px;">Learn More</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Breathing Exercise Modal -->
+    <div class="modal" id="breathingModal">
+        <div class="modal-content">
+            <h3>4-7-8 Breathing Exercise</h3>
+            <p>Follow the circle animation and breathe accordingly:</p>
+            <div class="breathing-circle" id="breathingCircle">
+                Breathe In
+            </div>
+            <p id="breathingInstructions">Inhale for 4 seconds</p>
+            <button class="btn btn-primary" id="closeModalBtn">Close</button>
+        </div>
+    </div>
+
+    <!-- Mindfulness Tips Modal -->
+    <div class="modal" id="mindfulnessModal">
+        <div class="modal-content">
+            <h3>Mindfulness Techniques</h3>
+            <div class="tips-container">
+                <div class="tip-item">
+                    <h4>🌿 5-4-3-2-1 Grounding</h4>
+                    <p>Name 5 things you can see, 4 things you can touch, 3 things you can hear, 2 things you can smell, and 1 thing you can taste.</p>
+                </div>
+                <div class="tip-item">
+                    <h4>💭 Thought Labeling</h4>
+                    <p>When a thought arises, simply label it ("worrying thought", "planning thought") without judgment and let it pass.</p>
+                </div>
+                <div class="tip-item">
+                    <h4>🚶‍♂️ Walking Meditation</h4>
+                    <p>Focus on the sensation of your feet touching the ground with each step. Notice the rhythm of your walking.</p>
+                </div>
+                <div class="tip-item">
+                    <h4>🍃 Body Scan</h4>
+                    <p>Slowly bring attention to each part of your body from toes to head, noticing any sensations without trying to change them.</p>
+                </div>
+            </div>
+            <button class="btn btn-primary" id="closeMindfulnessBtn">Close</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="copyright">
+                <p>&copy; 2023 MindMate. Your mental wellness companion.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
